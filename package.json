@@ -40,7 +40,10 @@
     ]
   },
   "scripts": {
+    "prepare-grammar": "node scripts/prepare-grammar.mjs",
+    "pretest": "npm run prepare-grammar",
     "test": "node --test test/*.test.mjs",
+    "prepackage": "npm run prepare-grammar",
     "package": "vsce package --no-dependencies"
   },
   "devDependencies": {

@@ -1,5 +1,8 @@
 .github/**
 test/**
 node_modules/**
+scripts/**
+vendor/**
 .gitignore
+.gitmodules
 package-lock.json

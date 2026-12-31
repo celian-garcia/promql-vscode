@@ -10,9 +10,11 @@ Download the `promql-vscode` artifact from a successful
 [CI run](https://github.com/celian-garcia/promql-vscode/actions/workflows/ci.yml)
 and extract its outer archive. In VS Code, open the Extensions view, select
 **… | Install from VSIX**, and choose the `.vsix` file. Alternatively, build
-one locally with Node.js 22 or newer:
+one locally with Node.js 22 or newer. After cloning, initialize the grammar
+submodule:
 
 ```sh
+git submodule update --init --recursive
 npm ci
 npm test
 npm run package
@@ -31,7 +33,8 @@ and are not guaranteed to work.
 
 ## Grammar
 
-The grammars are vendored from
-[promql-textmate](https://github.com/celian-garcia/promql-textmate) at commit
-`0143a0450bed8566ea971d4d6f5f900f9e25e4fa`. They are MIT-licensed; see
-`LICENSE`. The YAML injection may contain extension-specific fixes.
+The grammars come from the pinned
+[promql-textmate](https://github.com/celian-garcia/promql-textmate) Git
+submodule. Tests and packaging copy them into the extension, so installed
+extensions do not need Git or network access. Dependabot proposes submodule
+updates; review and merge them to pick up grammar changes. See `LICENSE`.
