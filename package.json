@@ -1,0 +1,52 @@
+{
+  "name": "promql",
+  "displayName": "PromQL",
+  "description": "PromQL syntax highlighting for standalone files and YAML expressions.",
+  "version": "0.1.0",
+  "publisher": "celian-garcia",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/celian-garcia/promql-vscode.git"
+  },
+  "engines": {
+    "vscode": "^1.96.0",
+    "node": ">=22"
+  },
+  "categories": ["Programming Languages"],
+  "contributes": {
+    "languages": [
+      {
+        "id": "promql",
+        "aliases": ["PromQL", "promql"],
+        "extensions": [".promql"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "promql",
+        "scopeName": "source.promql",
+        "path": "./syntaxes/promql.tmLanguage.json"
+      },
+      {
+        "scopeName": "injection.promql.yaml",
+        "path": "./syntaxes/promql-yaml-injection.tmLanguage.json",
+        "injectTo": ["source.yaml"],
+        "embeddedLanguages": {
+          "meta.embedded.promql": "promql"
+        }
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "package": "vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@shikijs/langs": "^4.8.3",
+    "@vscode/vsce": "^4.1.1",
+    "vscode-oniguruma": "^2.0.1",
+    "vscode-textmate": "^9.4.1"
+  }
+}
